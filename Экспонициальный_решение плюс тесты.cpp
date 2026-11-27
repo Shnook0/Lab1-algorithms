@@ -53,3 +53,25 @@ bool exponential_search(vector<int>& a1,vector<int>& a2){
 	return false;
 }
 
+// Тесты:
+int main() {
+    vector<int> A1 = {10, 20, 30};
+    vector<int> A2 = {15, 25, 35};
+    // Ожидается false: общих элементов нет.
+    bool result = exponential_search(A1, A2);
+    cout << "Тест 1. Ожидалось false, получено " << boolalpha << result << endl;
+
+    A1 = {1, 2, 3};
+    A2 = {0, 2, 4};
+    // Ожидается true: общее число 2.
+    result = exponential_search(A1, A2);
+    cout << "Тест 2. Ожидалось true, получено " << result << endl;
+
+    A1 = {7};
+    A2 = {1, 3, 5, 7};
+    // Ожидается true: число 7 стоит в конце второго массива.
+    result = exponential_search(A1, A2);
+    cout << "Тест 3. Ожидалось true, получено " << result << endl;
+
+    return 0;
+}
